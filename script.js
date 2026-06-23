@@ -1,3 +1,4 @@
+// TO AVOID CERTIFICATES ERRORS (this is temporary and not a correct solution)
 process.env["NODE_TLS_REJECT_UNAUTHORIZED"] = 0;
 
 /**
@@ -6,11 +7,7 @@ process.env["NODE_TLS_REJECT_UNAUTHORIZED"] = 0;
 async function getCharacters() {
 	const response = await fetch("https://jsonplaceholder.typicode.com/users");
 	const persons = await response.json();
-	let personList = [];
-	for(let p of persons) {
-		personList.push(p.name, p.address.street, p.address.zipcode, p.address.city);
-	}
-	return personList;
+	return persons.map(p => p.name + " " + p.address.street + " " + p.address.zipcode + " " + p.address.city);
 }
 
 /**
@@ -19,9 +16,7 @@ async function getCharacters() {
 async function getIdentity() {
 	const response = await fetch("https://jsonplaceholder.typicode.com/users");
 	const persons = await response.json();
-	const sortedList = [];
-	persons.map(p => sortedList.push(p.name));
-	return sortedList;
+	return persons.map(p => p.name);
 }
 
 /**
@@ -59,7 +54,7 @@ await getIdentity()
 		console.log("#########################################################")
 	});
 
-await getUserByEmail(["Sincere@april.biz", "Julianne.OConner@kory.org"])
+await getUsersByEmail(["Sincere@april.biz", "Julianne.OConner@kory.org"])
 	.then(p => {
 		console.log(p)
 		console.log("#########################################################")
